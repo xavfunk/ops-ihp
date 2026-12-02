@@ -194,7 +194,8 @@ elif LANGUAGE == 'english':
     - you will sit in front of the NAME with your hand hidden by a white plate
     - on every trial, you will hear an audio instruction containing a landmark 
     - these include both a finger (index, middle, ring, pinky, thumb) and a finger location (base knuckle or tip)
-    - move the metal stick to point at the exact location the white plate below which you think that landmark is
+    - point with the metal stick directly above where you think that landmark is
+    - between trials, rest the metal stick on the blue dot
     - take your time to be as precise as possible in your estimations, avoid rapid movements, judge only one landmark at a time and avoid strategies such as outlineing your hand
     - before each block and after the experiment, we will take a reference photo of your hand without the occluder
     """
@@ -829,13 +830,13 @@ event.waitKeys(keyList=["space"])
 visual.TextStim(
     win,
     text=(
-        "Please remind the participant about the task instructions and make sure they understand:\n\n"
-        f"{task_instructions}.\n\n"
+        "Please remind the participant about the task instructions and make sure they understand. Show them the 10 different landamrks on your own hand:\n\n"
+        f"{task_instructions}\n\n"
         "Press  [ESCAPE]  at any time to quit and save data.\n\n"
         "Press  [SPACE]  to move to the first calibration block"
     ),
     height=24, color=(0.8, 0.8, 0.8), alignText = 'left',
-    wrapWidth=WIN_SIZE[0] - 100,
+    wrapWidth=WIN_SIZE[0] - 20,
 ).draw()
 win.flip()
 event.clearEvents()
