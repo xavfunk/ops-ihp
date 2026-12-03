@@ -85,7 +85,7 @@ CONDITIONS = None
 
 
 # (command_text, path_to_audio_file) — cycles if count < N_TRIALS_PER_BLOCK
-LANGUAGE = 'english'
+LANGUAGE = 'dutch'
 if LANGUAGE == 'english':
     COMMANDS = [
     ("thumb knuckle",   "audio/thumb_knuckle.mp3"),
@@ -185,19 +185,26 @@ EXP_INSTR = {
 
 if LANGUAGE == 'dutch':
     task_instructions="""
-    placeholder
-    
-    """
+    - je zit voor de iHand apparaat met je hand verborgen onder een witte plaat
+    - bij elke trial hoor je een audio-instructie met een herkenningspunt
+    - deze bestaan uit zowel een vinger (wijsvinger, middelvinger, ringvinger, pink, duim)\n     als een locatie op de vinger (knokkel aan de basis of vingertop)
+    - wijs met het metalen staafje recht boven de plek waar je denkt dat\n     dat herkenningspunt zich bevindt
+    - laat het metalen staafje tussen de trials rusten op de blauwe stip
+    - neem de tijd om je inschattingen zo precies mogelijk te maken, vermijd\n      snelle bewegingen en beoordeel steeds maar één herkenningspunt tegelijk
+    - vermijd strategieën zoals het natrekken van de omtrek van je hand
+    - voor elk blok en na het experiment maken we een referentiefoto\n      van je hand zonder de afscherming
+    """    
 
 elif LANGUAGE == 'english':
     task_instructions="""
-    - you will sit in front of the NAME with your hand hidden by a white plate
+    - you will sit in front of the iHand device with your hand hidden by a white plate
     - on every trial, you will hear an audio instruction containing a landmark 
-    - these include both a finger (index, middle, ring, pinky, thumb) and a finger location (base knuckle or tip)
+    - these include both a finger (index, middle, ring, pinky, thumb) and\n      a finger location (base knuckle or tip)
     - point with the metal stick directly above where you think that landmark is
     - between trials, rest the metal stick on the blue dot
-    - take your time to be as precise as possible in your estimations, avoid rapid movements, judge only one landmark at a time and avoid strategies such as outlineing your hand
-    - before each block and after the experiment, we will take a reference photo of your hand without the occluder
+    - take your time to be as precise as possible in your estimations, avoid\n      rapid movements, judge only one landmark at a time
+    - avoid strategies such as outlining your hand
+    - before each block and after the experiment, we will take a reference photo\n      of your hand without the occluder
     """
 
 else:
@@ -827,17 +834,41 @@ win.flip()
 event.clearEvents()
 event.waitKeys(keyList=["space"])
 
-visual.TextStim(
+IMG_W, IMG_H = 338, 501          # PsychoPy size is (width, height)
+MARGIN = 100                       # gap from the window edges
+GAP = 40                          # gap between text and image
+
+text_wrap = WIN_SIZE[0] - IMG_W - 2 * MARGIN - GAP
+text_x = -WIN_SIZE[0] / 2 + MARGIN              # left edge of the window
+img_x = WIN_SIZE[0] / 2 - MARGIN - IMG_W / 2    # image centre, right side
+
+instr_text = visual.TextStim(
     win,
     text=(
-        "Please remind the participant about the task instructions and make sure they understand. Show them the 10 different landamrks on your own hand:\n\n"
+        "Please remind the participant about the task instructions and make sure "
+        "they understand. Show them the 10 different landmarks (herkenningspunten) on your own hand:\n\n"
         f"{task_instructions}\n\n"
         "Press  [ESCAPE]  at any time to quit and save data.\n\n"
         "Press  [SPACE]  to move to the first calibration block"
     ),
-    height=24, color=(0.8, 0.8, 0.8), alignText = 'left',
-    wrapWidth=WIN_SIZE[0] - 20,
-).draw()
+    height=24, color=(0.8, 0.8, 0.8),
+    alignText='left',
+    anchorHoriz='left',           # pos now refers to the text box's left edge
+    pos=(text_x-300, 0),
+    wrapWidth=text_wrap+300,
+    units='pix',
+)
+
+hand_img = visual.ImageStim(
+    win,
+    image=Path('assets/hand.png'),   # path to your picture
+    size=(IMG_W, IMG_H),
+    pos=(img_x, 0),
+    units='pix',
+)
+
+instr_text.draw()
+hand_img.draw()
 win.flip()
 event.clearEvents()
 event.waitKeys(keyList=["space"])
